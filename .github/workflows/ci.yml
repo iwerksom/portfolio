@@ -5,18 +5,40 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
+      # Before npm ci, so no package code has run yet.
+      - name: Check the packages
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            git fetch --quiet --depth=1 origin "$BASE_REF"
+            git show FETCH_HEAD:package-lock.json > "$RUNNER_TEMP/base-lock.json"
+            node scripts/check-packages.mjs --since "$RUNNER_TEMP/base-lock.json"
+          else
+            node scripts/check-packages.mjs
+          fi
+
       - run: npm ci
+
+      - name: Check npm's signatures
+        run: npm audit signatures
 
       - name: Typecheck
         run: npx tsc --noEmit

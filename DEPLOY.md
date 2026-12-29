@@ -38,6 +38,19 @@ Anyone who can push to `main` can still reach the key, so keep the list of colla
 
 The key gives access to the whole hosting account. To take it back, delete its line (`github-deploy-portfolio`) from `~/.ssh/authorized_keys` on the server.
 
+### Guards against bad npm packages
+
+A malicious package could put code in the site, so these run on every pull request and again before every deploy:
+
+- **No install scripts** (`.npmrc`): packages cannot run code while they are being installed.
+- **`scripts/check-packages.mjs`**, before anything is installed: every package comes from npm's registry with a checksum, none is known malware (npm's and GitHub's lists), and nothing the live site uses has a high or critical flaw.
+- **`npm audit signatures`**: the installed packages are signed by npm.
+- **7 days old** (pull requests only): a new version must have been public for a week. `.npmrc` makes npm 11.10 and later pick such versions by itself.
+
+Need a security fix before the 7 days are up? Add `min-release-age-exclude[]=<package>` to `.npmrc` in the same pull request, and remove it later.
+
+They cannot catch a malicious version that nobody has discovered after 7 days. If that happens, revert the merge and replace `ANTHROPIC_API_KEY` and `GITHUB_TOKEN`, because the running site can read both.
+
 ## Manual deploy (backup)
 
 Use this only when GitHub Actions is not available.

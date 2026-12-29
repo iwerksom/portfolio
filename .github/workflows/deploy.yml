@@ -39,7 +39,15 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Check the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/check-packages.mjs
+
       - run: npm ci
+
+      - name: Check npm's signatures
+        run: npm audit signatures
 
       - name: Typecheck
         run: npx tsc --noEmit
