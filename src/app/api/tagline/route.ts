@@ -13,13 +13,12 @@ import { NextResponse } from 'next/server'
  */
 
 const CURRENT_CONTEXT = `
-Jonas Schoustrup-Thomsen is a frontend engineer at Raw Power Labs in Copenhagen.
+Jonas Schoustrup-Thomsen is a senior frontend developer in Copenhagen who builds games and tools with AI.
 He is currently:
-- Building Endbringers, a 2D beat-em-up made together with his son: after a pause, a ComfyUI + Blender + Claude pipeline solved consistent animation and side-on backgrounds, and he is now training a LoRA on background art
-- Making The Margin, a point-and-click adventure with a small language model bundled in the build and kept on a leash
-- Building The Wreck Works, an LLM game factory where quality gates matter more than the workers
+- Building Endbringers, a two-player beat 'em up made together with his son: the first stage, Nyhavn, plays from start to finish
+- Making The Margin, a story-first point-and-click adventure whose first slice is playable in grey-box
+- Building The Wreck Works, which runs the quality gates for both games
 - Building Arnold, a console that runs Claude agents against any repo and keeps a ledger of cost and code
-- Shipping Ghost in the Wreck, a browser game with a 2.9M-parameter transformer running inside the page
 - Writing about 24 years of frontend, from HTML tables and Flash to directing AI agents
 `
 

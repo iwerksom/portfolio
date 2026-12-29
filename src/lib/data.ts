@@ -143,7 +143,7 @@ export const PROJECTS: Project[] = [
     teaser:
       "An LLM game factory built on one idea: the quality gates matter more than the workers, whether the worker is an LLM or a human.",
     description:
-      "The Wreck Works grew out of building Ghost in the Wreck. Every step of making a game is defined by its input and output artifacts, two recipes (one for an LLM worker, one for a human) and a quality gate. A step is done when its gate passes, whoever or whatever did the work. The same validators that caught LLM mistakes catch human mistakes identically, so choosing between LLM and manual work becomes a per-step convenience instead of a question of trust. A Next.js control panel shows the pipeline board and runs steps with the Vercel AI SDK and Claude, while a worker daemon executes the gates in each project repo. The factory knows nothing about any particular game: a new game is a new pipeline.json. The Margin is the second project built with it.",
+      "The Wreck Works grew out of building Ghost in the Wreck. Every step of making a game is defined by its input and output artifacts, two recipes (one for an LLM worker, one for a human) and a quality gate. A step is done when its gate passes, whoever or whatever did the work. The same validators that caught LLM mistakes catch human mistakes identically, so choosing between LLM and manual work becomes a per-step convenience instead of a question of trust. A Next.js control panel shows the pipeline board and runs steps with the Vercel AI SDK and Claude, while a worker daemon executes the gates in each project repo. The factory knows nothing about any particular game: a new game is a new pipeline.json. Today it runs the real checks for two games in development, The Margin and Endbringers. In Endbringers every finished character move has its own gate result, and a move opens on the board at the speed it has in the game.",
     status: "in progress",
     tools: [
       "Next.js",
@@ -161,13 +161,14 @@ export const PROJECTS: Project[] = [
   {
     slug: "the-margin",
     repo: "the-margin",
+    milestone: "first slice in grey-box · Dec 2026",
     title: "The Margin",
     type: "game",
     typeLabel: "game · adventure",
     teaser:
-      "A story-first point-and-click adventure where you step inside rewritten classics and restore them, with a small bundled language model kept strictly on a leash.",
+      "A story-first point-and-click adventure where you step inside rewritten classics and restore them. The first slice is playable in grey-box.",
     description:
-      "The Margin is a story-first point-and-click adventure in the spirit of Forgotton Anne, built in Unity. A young man inherits his dead father's workshop and the Colophon, a machine that lets him step inside public-domain classics that two warring powers have secretly rewritten. He restores them one episode at a time. The canon is hand-written. A small pre-trained model ships in the build, but it is fenced to three non-canonical uses (a corrupted-text register, ambient chatter and an optional free-talk sandbox), each with a hand-written fallback so the player never depends on model output. The art is produced with a ComfyUI pipeline and Blender, and the project is run through The Wreck Works, with gates for the eval set, fallback path, size and latency budget, art, audio and an adversarial playtest.",
+      "The Margin is a story-first point-and-click adventure in the spirit of Forgotton Anne, built in Unity. A young man inherits his dead father's workshop and the Colophon, a machine that lets him step inside public-domain classics that two warring powers have secretly rewritten. He restores them one episode at a time. The game is in pre-production, and the core of its first slice works in grey-box: the promenade, the Reader's Lens that shows the true version of the page, the satchel and the verbs, conversations that change the game, and the first restoration. The canon is hand-written. A small language model is planned for three non-canonical uses only (a corrupted-text register, ambient chatter and an optional free-talk sandbox), each with a hand-written fallback so the player never depends on model output. Backgrounds are painted in a ComfyUI pipeline with their own style LoRA and cut into parallax layers. The Wreck Works runs the game's checks, including its automated Unity tests and a spoiler check.",
     status: "in progress",
      media: [
       {
@@ -178,7 +179,7 @@ export const PROJECTS: Project[] = [
       },
      
     ],
-    tools: ["Unity", "ComfyUI", "Blender", "Photoshop", "Claude"],
+    tools: ["Unity", "C#", "Yarn Spinner", "ComfyUI", "Kohya", "Krea", "Blender", "Photoshop", "Claude"],
     links: [{ label: "Claude", href: "https://claude.ai" }],
   },
   {
@@ -190,7 +191,7 @@ export const PROJECTS: Project[] = [
     teaser:
       "A console for running Claude agents against any repo, with a durable record of what each run cost, what code it saw and what it produced.",
     description:
-      "Arnold stands for Agent Runner, Notary, Orchestrator, Ledger, Dispatcher, and the five words are the five modules. It lists the agents a project declares in its .claude directory, lets you trigger one, streams the transcript live and keeps a record of every run. The Runner drives the Claude Agent SDK with a tool policy it cannot escape. The Notary records which code the run saw: base commit, branch, PR and ticket keys. The Orchestrator owns the registry and run tree, the Ledger enforces daily cost and token caps, and the Dispatcher validates arguments and refuses what it should. One contract has to survive every phase: the API enqueues, something else executes against a leased workspace, and runs are durable records with declared artifacts. Phase 0 is built and verified with a single Next.js app and SQLite. Later phases swap in a worker process, Postgres and a queue, and then sandboxed hosted deployment.",
+      "Arnold stands for Agent Runner, Notary, Orchestrator, Ledger, Dispatcher, and the five words are the five modules. It lists the agents a project declares in its .claude directory, lets you trigger one, streams the transcript live and keeps a record of every run. The Runner drives the Claude Agent SDK with a tool policy it cannot escape. The Notary records which code the run saw: base commit, branch, PR and ticket keys. The Orchestrator owns the registry and run tree, the Ledger enforces daily cost and token caps, and the Dispatcher validates arguments and refuses what it should. One contract has to survive every phase: the API enqueues, something else executes against a leased workspace, and runs are durable records with declared artifacts. The first three phases are built: read-only agents work on a real repo, their findings are stored and re-checked, and any run can be sandboxed in Docker. Agents that change code are in progress.",
     status: "in progress",
     tools: ["Claude Agent SDK", "Next.js", "TypeScript", "Prisma", "SQLite"],
     links: [
@@ -201,18 +202,19 @@ export const PROJECTS: Project[] = [
   {
     slug: "endbringers",
     repo: "endbringers-game",
-    milestone: "pipeline solved · Oct 2026",
+    milestone: "first stage playable · Dec 2026",
     title: "Endbringers",
     type: "game",
     typeLabel: "game",
     teaser:
-      "2D side-scrolling beat 'em up built with Unity and AI tools — exploring what it means to direct a game rather than code it.",
+      "A two-player arcade beat 'em up in HD comic art, made with my son. The first stage, Nyhavn, plays from start to finish.",
     description:
-      "Endbringers is a 2D side-scrolling beat 'em up game co-created with my son. The project explores how AI tools change the role of a game creator — shifting from programmer to creative director. The art comes from a pipeline rather than a prompt: ComfyUI generates it, Blender controls pose and perspective for 3D-to-2D sprites, and a style LoRA trained with Kohya on our own captioned images holds the backgrounds to one look. The game logic is built in Unity, and Claude drives the tools and keeps the process repeatable.",
+      "Endbringers is a 90s-style side-scrolling beat 'em up for one or two players, co-created with my son and built in Unity. The first stage, Nyhavn, is painted in four zones and plays from start to finish. The art comes from a pipeline rather than a prompt. Stages are blocked out in Blender, repainted in ComfyUI with a style LoRA we trained on our own pictures, and finished in a detail pass, region by region. Character animation is made as clips in Krea, and automated gates check each finished move for faults, such as a figure cut off at the edge of the frame. A person has the last word: a known fault can be accepted, but only by name and with a reason. Claude drives the tools and keeps the process repeatable. A second stage, Tivoli, is playable as a test stage.",
     status: "in progress",
     collaborators: ["Sebastian Schoustrup-Thomsen"],
-    tools: ["Unity", "ComfyUI", "Kohya", "Blender", "Claude"],
+    tools: ["Unity", "C#", "Krea", "ComfyUI", "Kohya", "Blender", "Claude"],
     links: [
+      { label: "Krea", href: "https://www.krea.ai/" },
       { label: "ComfyUI", href: "https://www.comfy.org/" },
       { label: "Kohya", href: "https://github.com/bmaltais/kohya_ss" },
       { label: "Blender", href: "https://www.blender.org/" },
@@ -232,7 +234,22 @@ export const PROJECTS: Project[] = [
       {
         date: "October 2026",
         title: "Training a LoRA on backgrounds",
-        body: "Right now we are selecting images to train a **LoRA** on the background style, so every location comes out in one consistent look. Choosing the training set turns out to be the real work: it is a curation job, and the taste has to come from us.",
+        body: "We trained a **LoRA** on 32 pictures of the background style, so every location comes out in one consistent look. Choosing the training set turned out to be the real work: it is a curation job, and the taste has to come from us.",
+      },
+      {
+        date: "December 2026",
+        title: "Characters move to Krea",
+        body: "We retired the 3D route for characters. Their moves are now made as clips in **Krea** and turned into sprites. Blender still blocks out the stages. AI clips fail in ways that are easy to miss, so we built **automated gates** that check every move, and tested the gates on samples we knew were good and bad.",
+      },
+      {
+        date: "December 2026",
+        title: "Nyhavn plays from start to finish",
+        body: "All four zones of the first stage are painted as **one continuous street**, and two players can fight through it together.",
+      },
+      {
+        date: "December 2026",
+        title: "New players, same-day changes",
+        body: "Two new players tried the game on 25 December and enjoyed it. We built all five of their notes **the same day**, including a faster game and larger throw areas.",
       },
     ],
   },
