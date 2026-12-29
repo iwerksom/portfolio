@@ -192,6 +192,11 @@ export const PROJECTS: Project[] = [
         title: "Conversations",
         body: "Dialogue runs in Unity through Yarn Spinner, with animated close-ups.",
       },
+      {
+        date: "December 2026",
+        title: "The first slice is playable in grey-box",
+        body: "The core works with stand-in art: walking the promenade, seeing the true version of the page through the **Reader's Lens**, the satchel and the verbs, and conversations that change the game.",
+      },
     ],
   },
   {
