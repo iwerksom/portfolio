@@ -177,7 +177,24 @@ export const PROJECTS: Project[] = [
         alt: "Character sheet of Theo",
         caption: "Version 2 of the character sheet October 2026",
       },
-     
+      {
+        type: "image",
+        src: "/projects/margin/archive-through-the-lens.jpg",
+        alt: "A grey library where a round lens shows part of the room in warm colours",
+        caption: "The Reader's Lens shows the true version of a room (work in progress, December 2026)",
+      },
+      {
+        type: "image",
+        src: "/projects/margin/theo-in-the-margin.jpg",
+        alt: "Theo stands on a strip of paper with handwritten notes, between a library and a grey street",
+        caption: "Theo in the margin of the page, between two scenes (work in progress, December 2026)",
+      },
+      {
+        type: "image",
+        src: "/projects/margin/walk-start-paintings.jpg",
+        alt: "Three side-view paintings of characters in period clothes",
+        caption: "Start paintings for walk animations, December 2026",
+      },
     ],
     tools: ["Unity", "C#", "Yarn Spinner", "ComfyUI", "Kohya", "Krea", "Blender", "Photoshop", "Claude"],
     links: [{ label: "Claude", href: "https://claude.ai" }],
@@ -237,6 +254,38 @@ export const PROJECTS: Project[] = [
       { label: "Blender", href: "https://www.blender.org/" },
       { label: "Claude", href: "https://claude.ai" },
     ],
+    media: [
+      {
+        type: "image",
+        src: "/projects/endbringers/nyhavn-first-zones.jpg",
+        alt: "Nyhavn at dusk with colourful houses, boats and a cobbled quay, in comic style",
+        caption: "Nyhavn, the first stage: the opening zones",
+      },
+      {
+        type: "image",
+        src: "/projects/endbringers/nyhavn-blockout-to-finished.jpg",
+        alt: "Two versions of the same quay: simple 3D shapes above, the painted comic version below",
+        caption: "From Blender block-out to painted stage",
+      },
+      {
+        type: "image",
+        src: "/projects/endbringers/sprites-sebastian-and-lee.jpg",
+        alt: "Two rows of fighting poses, one for each playable character",
+        caption: "Frames from the combos of the two playable characters, Sebastian and Lee",
+      },
+      {
+        type: "image",
+        src: "/projects/endbringers/nyhavn-last-zone.jpg",
+        alt: "A cobbled bridge and a lit food stall by the canal at night",
+        caption: "Nyhavn: the bridge and the last zone",
+      },
+      {
+        type: "image",
+        src: "/projects/endbringers/tivoli-concept.jpg",
+        alt: "A white palace with domes and a fountain, lit up at night",
+        caption: "Concept art for the second stage, Tivoli",
+      },
+    ],
     updates: [
       {
         date: "Before October 2026",
@@ -273,17 +322,63 @@ export const PROJECTS: Project[] = [
   {
     slug: "brians-origin",
     repo: "brians-origin-story",
+    milestone: "third review before print · Dec 2026",
     title: "Brian's Origin",
     type: "creative",
     typeLabel: "comic",
     teaser:
-      "A comic script and visual experiment — directing a cartoon as a creative director using AI image generation and storytelling tools.",
+      "A 33-page comic made with my son, now in its third review before print. AI draws the panels, and a pipeline of our own turns them into a book.",
     description:
-      "Brian's Origin is a comic script project co-created with my son. It explores the role of creative director in AI-assisted visual storytelling — using Scenario for image generation, Photoshop for compositing and refinement, and Claude and Gemini for script development and narrative direction. The question at the heart of the project: how much of the creative vision belongs to the director, and how much to the tools?",
+      "Brian's Origin is a 33-page comic in five acts, co-created with my son and now in its third review before print. Brian, a surfer, speaks up against the wrong people and is left to die in the Australian outback. An elder teaches him to live with the land, and he comes back to stand up to the warlord Mad Mick. The project explores the role of the creative director in AI-assisted storytelling. The pages are drawn with Google's image models, and a pipeline of small Python scripts turns them into a book: it puts corrected panels back into their pages, cleans and upscales the art with ComfyUI, sets every page on the same grid, draws new captions and speech bubbles, and makes 300 dpi print files with A4 test sheets. Small faults are fixed one panel at a time with an image-editing model, using the character sheets as reference. After each review we write down what is wrong, page by page, and build the book again. The question at the heart of the project: how much of the creative vision belongs to the director, and how much to the tools?",
     status: "in progress",
     collaborators: ["Sebastian Schoustrup-Thomsen"],
-    tools: ["Photoshop", "Scenario", "Claude", "Gemini"],
+    tools: ["Gemini", "ComfyUI", "Krea", "Python", "Photoshop", "Scenario", "Claude"],
+    media: [
+      {
+        type: "image",
+        src: "/projects/brians-origin/page-01.jpg",
+        alt: "Comic page: surfers on a beach, a deal behind a van and a confrontation",
+        caption: "Page 1: Brian's life before the outback",
+      },
+      {
+        type: "image",
+        src: "/projects/brians-origin/page-07.jpg",
+        alt: "Comic page: an elder teaches Brian to track and hunt in the desert",
+        caption: "Page 7: the elder teaches Brian",
+      },
+      {
+        type: "image",
+        src: "/projects/brians-origin/page-11.jpg",
+        alt: "Comic page: Brian and the elder run from gunfire and hide in a cave",
+        caption: "Page 11: on the run",
+      },
+      {
+        type: "image",
+        src: "/projects/brians-origin/page-20-before-and-after.jpg",
+        alt: "The same comic page twice: the first version and the corrected print version",
+        caption: "Page 20 before and after the pipeline: standard grid, no header, and a corrected Dusty",
+      },
+    ],
+    updates: [
+      {
+        date: "November 2026",
+        title: "A pipeline from page to print",
+        body: "We built a **pipeline** that takes the finished pages through correction, cleaning, upscaling, layout and print files. The first review on 25 November found cropped captions, uneven layouts and a page out of style, so every page was rebuilt on **one standard grid**.",
+      },
+      {
+        date: "December 2026",
+        title: "Second review",
+        body: "The second round, on 2 December, was about details: white seams in the panel borders, a hammer that was too short, and an arm that came from the wrong side. We also learned that an image model can **swap one character for another** when you only ask it to change a hammer.",
+      },
+      {
+        date: "December 2026",
+        title: "Third review before print",
+        body: "The third round, on 9 December, was about **consistency**: wristbands that changed colour, a blade that changed length, and two characters who didn't look like themselves. One crowded page became two, so the book is now **33 pages**.",
+      },
+    ],
     links: [
+      { label: "ComfyUI", href: "https://www.comfy.org/" },
+      { label: "Krea", href: "https://www.krea.ai/" },
       { label: "Scenario", href: "https://app.scenario.com/" },
       { label: "Claude", href: "https://claude.ai" },
       { label: "Gemini", href: "https://gemini.google.com/app" },
