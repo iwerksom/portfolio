@@ -143,7 +143,29 @@ export const PROJECTS: Project[] = [
     teaser:
       "An LLM game factory built on one idea: the quality gates matter more than the workers, whether the worker is an LLM or a human.",
     description:
-      "The Wreck Works grew out of building Ghost in the Wreck. Every step of making a game is defined by its input and output artifacts, two recipes (one for an LLM worker, one for a human) and a quality gate. A step is done when its gate passes, whoever or whatever did the work. The same validators that caught LLM mistakes catch human mistakes identically, so choosing between LLM and manual work becomes a per-step convenience instead of a question of trust. A Next.js control panel shows the pipeline board and runs steps with the Vercel AI SDK and Claude, while a worker daemon executes the gates in each project repo. The factory knows nothing about any particular game: a new game is a new pipeline.json. Today it runs the real checks for two games in development, The Margin and Endbringers. In Endbringers every finished character move has its own gate result, and a move opens on the board at the speed it has in the game.",
+      `## Every step has a gate
+
+The Wreck Works grew out of building Ghost in the Wreck. Every step of making a game is defined by its input and output artifacts, two recipes (one for an LLM worker, one for a human) and a quality gate. A step is done when its gate passes, whoever or whatever did the work.
+
+The same validators that caught LLM mistakes catch human mistakes identically, so choosing between LLM and manual work becomes a per-step convenience instead of a question of trust.
+
+![The pipeline board for Endbringers, with a list of moves that failed their gate](/projects/wreck-works/board.jpg "The board for Endbringers: what passed, and what needs a look")
+
+## The panel and the worker
+
+A Next.js control panel shows the pipeline board and runs steps with the Vercel AI SDK and Claude, while a worker daemon executes the gates in each project repo.
+
+## In use on two games
+
+Today it runs the real checks for two games in development, The Margin and Endbringers. In Endbringers every finished character move has its own gate result, and a move opens on the board at the speed it has in the game.
+
+![A character move on the board, with its gate result and the list of other moves](/projects/wreck-works/move.jpg "One move that failed its gate, with the game's own frames")
+
+## A new game is a new file
+
+The factory knows nothing about any particular game: a new game is a new \`pipeline.json\`.
+
+![The New Game form, with questions on the left and the chosen steps on the right](/projects/wreck-works/new-game.jpg "Starting a game: the answers on the left decide the steps on the right")`,
     status: "in progress",
     tools: [
       "Next.js",
@@ -225,7 +247,29 @@ export const PROJECTS: Project[] = [
     teaser:
       "A console for running Claude agents against any repo, with a durable record of what each run cost, what code it saw and what it produced.",
     description:
-      "Arnold stands for Agent Runner, Notary, Orchestrator, Ledger, Dispatcher, and the five words are the five modules. It lists the agents a project declares in its .claude directory, lets you trigger one, streams the transcript live and keeps a record of every run. The Runner drives the Claude Agent SDK with a tool policy it cannot escape. The Notary records which code the run saw: base commit, branch, PR and ticket keys. The Orchestrator owns the registry and run tree, the Ledger enforces daily cost and token caps, and the Dispatcher validates arguments and refuses what it should. One contract has to survive every phase: the API enqueues, something else executes against a leased workspace, and runs are durable records with declared artifacts. The first three phases are built: read-only agents work on a real repo, their findings are stored and re-checked, and any run can be sandboxed in Docker. Agents that change code are in progress.",
+      `Arnold stands for Agent Runner, Notary, Orchestrator, Ledger, Dispatcher, and the five words are the five modules. It lists the agents a project declares in its \`.claude\` directory, lets you trigger one, streams the transcript live and keeps a record of every run.
+
+## The five modules
+
+- **Runner** drives the Claude Agent SDK with a tool policy it cannot escape.
+- **Notary** records which code the run saw: base commit, branch, PR and ticket keys.
+- **Orchestrator** owns the registry and run tree.
+- **Ledger** enforces daily cost and token caps.
+- **Dispatcher** validates arguments and refuses what it should.
+
+![An agent's page with its arguments, the tools it may use and its budget](/projects/arnold/agent.jpg "An agent's page: its arguments, the only tools it may use, and its budget")
+
+## A record of every run
+
+One contract has to survive every phase: the API enqueues, something else executes against a leased workspace, and runs are durable records with declared artifacts.
+
+![A finished run with its duration, cost, tokens and the commit it ran on](/projects/arnold/run.jpg "One run: what it cost, and which commit it saw")
+
+## Where it is now
+
+The first three phases are built: read-only agents work on a real repo, their findings are stored and re-checked, and any run can be sandboxed in Docker. Agents that change code are in progress.
+
+![A list of findings, each with what was claimed, what was measured and the command to check it](/projects/arnold/findings.jpg "Findings from a test repo: the claim, what was measured, and the command that checks it")`,
     status: "in progress",
     tools: ["Claude Agent SDK", "Next.js", "TypeScript", "Prisma", "SQLite"],
     links: [
@@ -263,7 +307,7 @@ export const PROJECTS: Project[] = [
       },
       {
         type: "image",
-        src: "/projects/endbringers/nyhavn-blockout-to-finished.jpg",
+        src: "/projects/endbringers/nyhavn-blockout-to-stage.jpg",
         alt: "Two versions of the same quay: simple 3D shapes above, the painted comic version below",
         caption: "From Blender block-out to painted stage",
       },
@@ -311,6 +355,15 @@ export const PROJECTS: Project[] = [
         date: "December 2026",
         title: "Nyhavn plays from start to finish",
         body: "All four zones of the first stage are painted as **one continuous street**, and two players can fight through it together.",
+      },
+      {
+        date: "December 2026",
+        title: "Lesson learned: the leaning houses",
+        body: `The street is painted in zones, each from its own camera window in one Blender scene. I reused the camera from the first painted zone, which was **tilted down 14°**. Far off to the side, that tilt makes everything upright lean, by about 25° at worst, and the repaint followed the block-out faithfully.
+
+![Two versions of the same houses: leaning to one side above, standing straight below](/projects/endbringers/lesson-leaning-houses.jpg "Above: the first round, from the tilted camera. Below: the same houses from the level camera")
+
+The first round of one zone was thrown away. In the zone beside it the lean was smaller, and I only saw it once it was in the game. Both are now painted from a **level camera with a vertical lens shift**, which keeps the framing and the houses straight. The rule is written into our stage guide, because a mistake in the block-out is cheap to fix before painting and expensive after.`,
       },
       {
         date: "December 2026",

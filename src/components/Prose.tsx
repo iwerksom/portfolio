@@ -12,6 +12,7 @@
  *   1. ordered list item
  *   [link text](url)
  *   `inline code`
+ *   ![alt text](/path.jpg "caption") on a line of its own = picture
  *   blank line = new paragraph
  */
 
@@ -75,8 +76,11 @@ type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
+  | { type: "img"; src: string; alt: string; caption?: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] };
+
+const IMAGE_LINE = /^!\[(.*?)\]\((\S+?)(?: "(.+)")?\)$/;
 
 function parseBlocks(markdown: string): Block[] {
   const rawLines = markdown.split("\n");
@@ -85,8 +89,17 @@ function parseBlocks(markdown: string): Block[] {
 
   while (i < rawLines.length) {
     const line = rawLines[i].trimEnd();
+    const image = IMAGE_LINE.exec(line);
 
-    if (line.startsWith("## ")) {
+    if (image) {
+      blocks.push({
+        type: "img",
+        alt: image[1],
+        src: image[2],
+        caption: image[3],
+      });
+      i++;
+    } else if (line.startsWith("## ")) {
       blocks.push({ type: "h2", text: line.slice(3) });
       i++;
     } else if (line.startsWith("### ")) {
@@ -118,6 +131,7 @@ function parseBlocks(markdown: string): Block[] {
         if (
           cur.trim() === "" ||
           cur.startsWith("#") ||
+          IMAGE_LINE.test(cur) ||
           /^- /.test(cur) ||
           /^\d+\. /.test(cur)
         )
@@ -173,6 +187,23 @@ export default function Prose({ markdown, className = "" }: ProseProps) {
               >
                 {block.text}
               </h3>
+            );
+          case "img":
+            return (
+              <figure key={idx} className="py-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={block.src}
+                  alt={block.alt}
+                  loading="lazy"
+                  className="w-full border border-white/[0.08]"
+                />
+                {block.caption && (
+                  <figcaption className="font-mono text-2xs text-ink-dim mt-2">
+                    {block.caption}
+                  </figcaption>
+                )}
+              </figure>
             );
           case "ul":
             return (
