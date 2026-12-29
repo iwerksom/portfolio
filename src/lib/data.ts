@@ -181,6 +181,18 @@ export const PROJECTS: Project[] = [
     ],
     tools: ["Unity", "C#", "Yarn Spinner", "ComfyUI", "Kohya", "Krea", "Blender", "Photoshop", "Claude"],
     links: [{ label: "Claude", href: "https://claude.ai" }],
+    updates: [
+      {
+        date: "October 2026",
+        title: "One method for a whole cast",
+        body: "Theo became the first finished character: Blender is an invisible guide and every pixel is painted. The same method then gave us three more characters in two days.",
+      },
+      {
+        date: "November 2026",
+        title: "Conversations",
+        body: "Dialogue runs in Unity through Yarn Spinner, with animated close-ups.",
+      },
+    ],
   },
   {
     slug: "arnold",
