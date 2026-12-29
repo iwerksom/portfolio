@@ -24,12 +24,15 @@ env:
   SSH_HOST_KEY: "[cp09.nordicway.dk]:33 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxAuhrEI60EdFp/ZYjJi+Zw7cIILiHjqfCOX+GRQpOE"
 
 jobs:
-  deploy:
+  # Runs npm packages, so it never gets the key.
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -43,6 +46,36 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Pack the build
+        run: tar -C .next --exclude=./cache --exclude=./dev --exclude=./diagnostics --exclude=./types -czf build.tar.gz .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  # Has the key, so it runs no npm packages. The key is in the environment
+  # "production", which only main can use.
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://schoustrup-thomsen.dk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
 
       - name: Set up SSH
         env:
@@ -69,15 +102,14 @@ jobs:
 
       - name: Send the build
         run: |
-          tar -C .next --exclude=./cache --exclude=./dev --exclude=./diagnostics --exclude=./types -czf - . \
-            | ssh "$SSH_TARGET" 'rm -rf ~/portfolio-deploy/incoming && mkdir -p ~/portfolio-deploy/incoming && tar -xzf - -C ~/portfolio-deploy/incoming'
+          ssh "$SSH_TARGET" 'rm -rf ~/portfolio-deploy/incoming && mkdir -p ~/portfolio-deploy/incoming && tar -xzf - -C ~/portfolio-deploy/incoming' < build.tar.gz
 
       - name: Switch to the new build
         id: switch
         run: ssh "$SSH_TARGET" "bash -s -- activate $GITHUB_SHA" < scripts/server-deploy.sh
 
       - name: Check the live site
-        run: bash scripts/check-live.sh "$SITE_URL" "$(cat .next/BUILD_ID)"
+        run: bash scripts/check-live.sh "$SITE_URL" "$(tar -xzOf build.tar.gz ./BUILD_ID)"
 
       - name: Put the previous version back
         if: failure() && steps.switch.outcome != 'skipped'

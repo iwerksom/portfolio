@@ -18,19 +18,23 @@ It replaces the whole `.next` folder, so old cached pages (`.next/server/route-c
    ```powershell
    ssh-keygen -t ed25519 -f "$HOME\.ssh\portfolio_deploy" -N '""' -C "github-deploy-portfolio"
    ```
-2. Copy the line to run on the server:
+2. Still in PowerShell, run this. It puts a finished line on the clipboard:
    ```powershell
    "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo 'restrict $((Get-Content "$HOME\.ssh\portfolio_deploy.pub" -Raw).Trim())' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys" | Set-Clipboard
    ```
-   Paste it in the cPanel Terminal and press Enter.
-3. Test the key. It should print `ok`:
+   Then paste (not the command above, but what it copied) in the cPanel Terminal and press Enter.
+3. Test the key in PowerShell. It should print `ok`:
    ```powershell
    ssh -i "$HOME\.ssh\portfolio_deploy" -o IdentitiesOnly=yes -p 33 iwerksom@cp09.nordicway.dk "echo ok"
    ```
-4. Give the private key to GitHub as a secret:
+4. Give the private key to GitHub, in the environment `production`:
    ```powershell
-   Get-Content "$HOME\.ssh\portfolio_deploy" -Raw | gh secret set DEPLOY_SSH_KEY --repo iwerksom/portfolio
+   Get-Content "$HOME\.ssh\portfolio_deploy" -Raw | gh secret set DEPLOY_SSH_KEY --env production --repo iwerksom/portfolio
    ```
+
+The environment (GitHub → **Settings** → **Environments** → `production`) only lets `main` use the key. Keep no copy as a normal repository secret, because every branch can read those. The site is built in a separate job that never gets the key.
+
+Anyone who can push to `main` can still reach the key, so keep the list of collaborators short.
 
 The key gives access to the whole hosting account. To take it back, delete its line (`github-deploy-portfolio`) from `~/.ssh/authorized_keys` on the server.
 
