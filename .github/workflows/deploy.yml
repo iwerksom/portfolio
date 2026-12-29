@@ -1,0 +1,88 @@
+name: Deploy
+
+# Runs after every merge to main: build here, send the build to Nordic Way over SSH,
+# restart, and check that the live site shows this build. See DEPLOY.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. A running deploy is never cut off halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://schoustrup-thomsen.dk
+  SSH_TARGET: iwerksom@cp09.nordicway.dk
+  SSH_PORT: "33"
+  # The server's public key, so the build is never sent to another machine.
+  SSH_HOST_KEY: "[cp09.nordicway.dk]:33 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHxAuhrEI60EdFp/ZYjJi+Zw7cIILiHjqfCOX+GRQpOE"
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::The secret DEPLOY_SSH_KEY is missing. See 'One-time setup' in DEPLOY.md."
+            exit 1
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$SSH_HOST_KEY" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<CONFIG
+          Host *
+            Port $SSH_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+            ConnectTimeout 30
+            ServerAliveInterval 15
+          CONFIG
+
+      - name: Send the build
+        run: |
+          tar -C .next --exclude=./cache --exclude=./dev --exclude=./diagnostics --exclude=./types -czf - . \
+            | ssh "$SSH_TARGET" 'rm -rf ~/portfolio-deploy/incoming && mkdir -p ~/portfolio-deploy/incoming && tar -xzf - -C ~/portfolio-deploy/incoming'
+
+      - name: Switch to the new build
+        id: switch
+        run: ssh "$SSH_TARGET" "bash -s -- activate $GITHUB_SHA" < scripts/server-deploy.sh
+
+      - name: Check the live site
+        run: bash scripts/check-live.sh "$SITE_URL" "$(cat .next/BUILD_ID)"
+
+      - name: Put the previous version back
+        if: failure() && steps.switch.outcome != 'skipped'
+        run: ssh "$SSH_TARGET" "bash -s -- rollback" < scripts/server-deploy.sh
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

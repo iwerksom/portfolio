@@ -4,7 +4,40 @@ The server **cannot build** (it runs out of memory on `npm run build`). The site
 
 Server app root: `/home/iwerksom/schoustrup-thomsen.dk/portfolio` · Node 22 · start file `server.js`.
 
-## Normal deploy
+## Automatic deploy
+
+**Merge to `main`, and the site updates itself.** The workflow `.github/workflows/deploy.yml` builds the site on GitHub, sends it to the server over SSH, restarts the app and checks that the live pages come from the new build. If that check fails, it puts the previous version back and the run turns red under **Actions**.
+
+To deploy again without a merge: GitHub → **Actions** → **Deploy** → **Run workflow**.
+
+It replaces the whole `.next` folder, so old cached pages (`.next/server/route-cache`) never survive a deploy. It installs Next on the server only when the version in `package-lock.json` has changed.
+
+### One-time setup
+
+1. Make a key that is only used for deploys (PowerShell):
+   ```powershell
+   ssh-keygen -t ed25519 -f "$HOME\.ssh\portfolio_deploy" -N '""' -C "github-deploy-portfolio"
+   ```
+2. Copy the line to run on the server:
+   ```powershell
+   "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo 'restrict $((Get-Content "$HOME\.ssh\portfolio_deploy.pub" -Raw).Trim())' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys" | Set-Clipboard
+   ```
+   Paste it in the cPanel Terminal and press Enter.
+3. Test the key. It should print `ok`:
+   ```powershell
+   ssh -i "$HOME\.ssh\portfolio_deploy" -o IdentitiesOnly=yes -p 33 iwerksom@cp09.nordicway.dk "echo ok"
+   ```
+4. Give the private key to GitHub as a secret:
+   ```powershell
+   Get-Content "$HOME\.ssh\portfolio_deploy" -Raw | gh secret set DEPLOY_SSH_KEY --repo iwerksom/portfolio
+   ```
+
+The key gives access to the whole hosting account. To take it back, delete its line (`github-deploy-portfolio`) from `~/.ssh/authorized_keys` on the server.
+
+## Manual deploy (backup)
+
+Use this only when GitHub Actions is not available.
+
 
 1. **Merge to `main`** (CI must be green), then locally:
    ```powershell
