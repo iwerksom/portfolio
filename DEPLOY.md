@@ -33,7 +33,7 @@ Changed an environment variable in cPanel (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`)?
 
 ## Why the order matters
 
-- **Server Next must equal the build's Next.** A build made with Next 16.4.2 running on 16.2.2 returns 500 on every page (`Cannot read properties of undefined (reading 'kind')` in `stderr.log`). `package.json` now requires `next ^16.4.2`; when you upgrade Next, run `update.sh` before restarting. `deploy-local.ps1` compares the two versions after the upload and exits with code 2 on a mismatch.
+- **Server Next must equal the build's Next.** A build made with Next 16.4.2 running on 16.2.2 returns 500 on every page (`Cannot read properties of undefined (reading 'kind')` in `stderr.log`). `package.json` now requires `next ^16.4.5`; when you upgrade Next, run `update.sh` before restarting. `deploy-local.ps1` compares the two versions after the upload and exits with code 2 on a mismatch.
 - **`.next` is not in git** (gitignored since 2026-09-04). `update.sh` runs `git clean -fd`, which keeps ignored files, so the uploaded `.next` survives.
 - **`public/` files travel with git**, not with the `.next` upload. New images or the game under `public/play` need the merge plus `update.sh`.
 
